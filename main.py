@@ -73,12 +73,15 @@ except KeyboardInterrupt:
     print("\nscan stopped by user")
     exit()
 
+if not found:
+    print("no open ports found")
+
 if args.output:
     found.sort(key=lambda l: int(l.split("/")[0]))
     with open(args.output, "w") as f:
-      f.write(f"Scan results for {host}\n")
-    for line in found:
-        f.write(line + "\n")
-    print(f"saved to {args.output}")        
-print(f"Time taken: {round(time.time() - start_time, 2)} seconds")
+        f.write(f"Scan results for {host}\n")
+        for line in found:
+            f.write(line + "\n")
+    print(f"saved to {args.output}")
 
+print(f"Time taken: {round(time.time() - start_time, 2)} seconds")
