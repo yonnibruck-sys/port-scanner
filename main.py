@@ -29,6 +29,8 @@ services = {
         3389: "RDP"
     }
 start_time = time.time()
+found = []
+
 
 def scan_port(host, port):
       s = sc.socket(sc.AF_INET, sc.SOCK_STREAM)
@@ -52,7 +54,9 @@ def scan_port(host, port):
 
       if result == 0:
         vi = service(port)
-        print(f"{port}/tcp open {vi}  {banner}")
+        line = f"{port}/tcp open {vi}  {banner}"
+        print(line)
+        found.append(line)
       return
 def service(num):
     return services.get(num, "unknown")
@@ -68,5 +72,12 @@ try:
 except KeyboardInterrupt:
     print("\nscan stopped by user")
     exit()
+
+found.sort(key=lambda l: int(l.split("/")[0]))
+with open(args.output, "w") as f:
+    f.write(f"Scan results for {host}\n")
+    for line in found:
+        f.write(line + "\n")
+print(f"saved to {args.output}")
 print(f"Time taken: {round(time.time() - start_time, 2)} seconds")
 
